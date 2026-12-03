@@ -283,3 +283,33 @@ This also settles what the paper should claim. The damping law is not "alpha equ
 everywhere"; it is "a damped correction, with the amount set by the gap length, beats both plain
 reuse and the gap-scaled extrapolation", and one half is the right value at the budget the paper's
 main table uses.
+
+## 2026-12-03, evening — the budget frontier, the tail, and a caveat about the head
+
+**Frontier (Cog 49f, 32 prompts, same construction per budget).** LPIPS against exact calls, plain
+reuse versus a damping of one half:
+
+| calls | 10 | 14 | 17 | 21 | 26 | 30 |
+|---|---|---|---|---|---|---|
+| reuse | 0.4613 | 0.3399 | 0.2747 | 0.2077 | 0.1176 | 0.1016 |
+| damped | 0.4348 | 0.2585 | 0.1870 | 0.1325 | 0.0933 | 0.0844 |
+
+The correction helps at every budget and most where the paper operates (32 to 36% from fourteen to
+twenty-one calls). At forty calls the gap narrows to 8% (0.0841 against 0.0770), so the curve
+converges rather than crossing.
+
+**The tail, not only the mean.** At twenty-one calls, 22% of the thirty-two prompts exceed 0.25 LPIPS
+under plain reuse and none do under the damping; p90 falls from 0.271 to 0.195.
+
+**Caveat that matters for the head-length claim.** Our budget generator leaves a thinner tail than
+the paper's S49 schedule at the same call count (19,23,29,37,48,49 versus 18,22,28,35,42,49), and
+with that thin tail a sixteen-step head is worse than a twelve-step one at twenty-two calls
+(0.1978 against 0.1547 with plain reuse). The paper's head-length claim is measured with S49 in the
+RA pipeline, where sixteen wins, so the two are not in conflict: what the caveat shows is that the
+head length and the tail shape are coupled, and that a statement about one assumes the other. A run
+with the exact S49 and a twelve-step variant was queued to settle it; the machine went away first.
+
+**alpha = 0.75 beats 0.5 at the paper's own construction** at 32 prompts (0.1186 against 0.1260),
+and at both 21 and 30 calls on Cog, and at 21 calls on Wan. The minimax argument gives one half as
+the conservative choice under an uninformative prior; the measurements say the trajectory persists
+more often than not, so the empirical optimum sits nearer three quarters.

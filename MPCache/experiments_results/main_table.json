@@ -414,5 +414,23 @@
       "alpha1": 0.0899
     },
     "_conclusion": "on Cog the optimum sits at 0.75 at both budgets; the main setting's shorter tail is where 0.5 is the measured best"
+  },
+  "damping_main_construction_cog49f_22calls_32prompts": {
+    "_setup": "plain diffusers, CogVideoX-2B, 49 frames, 22 calls, head 16, 32 prompts",
+    "alpha0": 0.1978,
+    "alpha0.5": 0.126,
+    "alpha0.75": 0.1186,
+    "_conclusion": "at the paper's construction 0.75 is 6% better than 0.5"
+  },
+  "budget_frontier_cog49f_40calls_32prompts": {
+    "reuse": 0.0841,
+    "damped_0.5": 0.077
+  },
+  "head_by_damping_cog49f_22calls_32prompts": {
+    "_caveat": "the generated H16 tail here is thinner than the paper's S49, so this comparison is not the paper's head-length claim",
+    "H12_reuse": 0.1547,
+    "H12_damped": 0.1213,
+    "H16_reuse": 0.1978,
+    "H16_damped": 0.126
   }
 }
