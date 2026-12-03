@@ -142,3 +142,30 @@ schedule indexed by call number covers half the trajectory; the cache must also 
 branch. And the released pipeline on which the main table is measured does not read the schedule
 from the environment until a three-line injection is applied to its policy file, silently ignoring
 it otherwise.
+\subsection{The same sweep on CogVideoX-2B at a tighter budget}
+\label{app:cog21}
+
+The main experiments use twenty-two calls and a damping of one half. The same sweep at twenty-one
+calls, thirty-two prompts, moves the optimum:
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccccc}
+\toprule
+$\alpha$ & 0 & 0.25 & 0.5 & 0.75 & 1.0 \\
+\midrule
+LPIPS & 0.2077 & 0.1624 & 0.1325 & \textbf{0.1259} & 0.1415 \\
+\bottomrule
+\end{tabular}
+\caption{Damping sweep on CogVideoX-2B at twenty-one exact calls, thirty-two prompts. The optimum
+sits at three quarters of a step, the same place it sits on Wan2.1 at the same budget, and the
+undamped step is worse again.}
+\label{tab:cog21}
+\end{table}
+
+Two backbones agreeing on the same optimum at the same budget, and both moving it when the budget
+changes, is the strongest evidence we have that the damping is set by the gap length rather than
+tuned per model. It also explains why the paper's main setting uses one half: at twenty-two calls
+with a sixteen-step head the gaps are shorter than here, and the sweep in Table~\ref{tab:reuse}
+puts the optimum there.
+

@@ -387,5 +387,14 @@
       0.0844
     ],
     "_conclusion": "the correction helps at every budget, most at 17-21 calls; at 10 calls both are close to useless"
+  },
+  "damping_sweep_cog49f_21calls_32prompts": {
+    "_setup": "plain diffusers, CogVideoX-2B, 49 frames, 21 exact calls (head 15 + growing gaps), 32 prompts",
+    "alpha0": 0.2077,
+    "alpha0.25": 0.1624,
+    "alpha0.5": 0.1325,
+    "alpha0.75": 0.1259,
+    "alpha1": 0.1415,
+    "_conclusion": "the optimum sits near 0.75 at this budget on Cog as it does on Wan, which is the gap-length effect"
   }
 }
