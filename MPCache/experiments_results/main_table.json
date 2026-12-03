@@ -322,5 +322,24 @@
       "psnr": 33.71
     },
     "_conclusion": "the damping law transfers to Wan when reuse is mild; at 21 of 50 calls the schedule dominates and the ordering disappears"
+  },
+  "reuse_policy_wan81f_21of50_9prompts": {
+    "_setup": "plain diffusers, UniPC flow_shift=3, 81 frames, 21 exact calls of 50, 9 prompts, branches cached separately",
+    "latest_alpha0": {
+      "lpips": 0.1267,
+      "ssim": 0.9069,
+      "psnr": 27.56
+    },
+    "damped_alpha0.5": {
+      "lpips": 0.0802,
+      "ssim": 0.9368,
+      "psnr": 29.8
+    },
+    "onestep_alpha1.0": {
+      "lpips": 0.0754,
+      "ssim": 0.934,
+      "psnr": 29.05
+    },
+    "_conclusion": "at tighter budgets the best damping moves towards the undamped step, while a correction still beats reuse by a wide margin"
   }
 }

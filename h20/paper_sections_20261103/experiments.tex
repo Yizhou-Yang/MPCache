@@ -60,10 +60,11 @@ the same, scaled by the gap & 0.4417 & 0.6129 & 15.84 \\
 
 \paragraph{The law is not specific to one backbone.} The same sweep on Wan2.1 at eighty-one
 frames, thirty exact calls of fifty, gives $0.0602$ for plain reuse, $0.0427$ at a damping of one
-half and $0.0516$ undamped, the ordering measured on CogVideoX-2B. What does depend on the budget is
-whether the ordering is visible at all: at twenty-one calls every policy collapses to $0.40$ or
-worse and the schedule, not the correction, dominates the error. Appendix~\ref{app:scope} reports
-the table and the two implementation details that make such a comparison meaningful.
+half and $0.0516$ undamped, the ordering measured on CogVideoX-2B. What does depend on the budget is which damping is best. At thirty calls a half step wins
+($0.0427$ against $0.0516$ undamped); at twenty-one calls, where the gaps are twice as long, the
+undamped step is slightly better ($0.0754$ against $0.0802$) and both corrections are far ahead of
+reuse ($0.1267$). Appendix~\ref{app:scope} gives the two tables and the implementation details that
+make such a comparison meaningful.
 
 \paragraph{The tail must grow, not spread.} At a fixed budget the only freedom left is the shape of the gaps after the head. Holding the head and the number of calls fixed and varying only that shape, a uniform tail costs $5$ to $7$ percent more LPIPS than a growing one, and the growth ratio itself is insensitive between $1.4$ and $3.0$ (Appendix~\ref{app:shape}). The shape is a real effect and a smaller one than the head: the head decides where an error is admitted, the tail only decides how much of it the last third of the trajectory carries. The threshold rule fails for the same reason with a different mechanism: its first exact calls are driven by the change of the input, which is largest at the start, but its budget tightens after four steps, so from there it spaces the rest by a threshold rather than by the profile. Figure~\ref{fig:sensitivity}b shows that four-step head against the twelve the profile asks for.
 

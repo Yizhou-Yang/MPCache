@@ -235,3 +235,28 @@ is applied.
 The alpha = 0.75 point at 49 frames was generated (100 prompts) but cannot be scored: the reference
 for that setting lived on an earlier machine. Four points already bracket the optimum, so it stays
 unscored rather than regenerating an hour of reference.
+
+## 2026-12-03 — the budget claim was also wrong, and the correction moves with the budget
+
+The appendix used to say that at twenty-one of fifty calls "every policy collapses to 0.40 or worse
+and the ordering disappears". That sentence came from the harness *before* the guidance-branch fix,
+so it measured the bug, not the method. Re-measured properly, on Wan2.1 at eighty-one frames,
+nine prompts:
+
+| Wan2.1, 21 of 50 calls | LPIPS | SSIM | PSNR |
+|---|---:|---:|---:|
+| plain reuse | 0.1267 | 0.9069 | 27.56 |
+| damped, alpha 0.5 | 0.0802 | **0.9368** | **29.80** |
+| undamped, alpha 1 | **0.0754** | 0.9340 | 29.05 |
+
+Two conclusions, both now in the paper. A correction of some kind is worth a third of the error at
+this budget too, so nothing collapses. The best *amount* does move: with gaps twice as long, the
+undamped step edges ahead of the damped one, whereas at thirty calls the damped half step wins
+(0.0427 against 0.0516). The minimax argument predicts exactly this direction, since a fixed half
+step is the conservative choice and the conservative choice should lose when the drift per gap is
+larger.
+
+**Lesson recorded**: three numbers in this project have now been traced back to harness bugs (the
+SIGFPE from torch, the black Wan videos from float frames, the guidance-branch indexing). Every
+number that came from the Wan harness before 2026-11-28 should be treated as suspect unless it has
+been re-measured since.

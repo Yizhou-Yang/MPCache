@@ -124,9 +124,30 @@ half step first, the undamped step second, plain reuse last.}
 \label{tab:wan_alpha}
 \end{table}
 
-What depends on the budget is whether the ordering is visible at all. At thirty of fifty calls the
-correction dominates the residual error, as it does on CogVideoX-2B; at twenty-one of fifty every
-policy collapses to $0.40$ or worse, the schedule dominates, and the ordering disappears.
+The same sweep at twenty-one exact calls of fifty, where the gaps are twice as long:
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+what a skip returns & LPIPS $\downarrow$ & SSIM $\uparrow$ & PSNR $\uparrow$ \\
+\midrule
+the last exact output & 0.1267 & 0.9069 & 27.56 \\
+damped, $\alpha=0.5$ & 0.0802 & \textbf{0.9368} & \textbf{29.80} \\
+undamped, $\alpha=1$ & \textbf{0.0754} & 0.9340 & 29.05 \\
+\bottomrule
+\end{tabular}
+\caption{The same model at a tighter budget. Both corrections still beat reuse by a wide margin,
+but the undamped step edges ahead of the damped one: with gaps twice as long, the fixed
+half-step correction is too timid.}
+\label{tab:wan_alpha21}
+\end{table}
+
+So the law transfers in the sense that matters, a correction beats plain reuse and a gap-scaled one
+destroys the result, while the best \emph{amount} of correction moves with the budget: one half at
+thirty calls, closer to a full step at twenty-one. That is consistent with the minimax argument,
+which fixes the damping against the worst case over persistence and therefore errs towards the
+middle when the gap, and with it the plausible drift, is largest.
 
 Two implementation details decide whether such a comparison means anything, and both are easy to
 get wrong. First, a model under classifier-free guidance runs two transformer calls per denoising
