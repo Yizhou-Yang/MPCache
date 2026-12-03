@@ -74,7 +74,7 @@ gives both curves and the implementation details that make such a comparison mea
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_frontier.pdf}
-\caption{The same schedule at six budgets on CogVideoX-2B at forty-nine frames, thirty-two prompts, with and without the damped correction. The correction helps at every budget and most where the paper operates: $0.275$ to $0.187$ at seventeen calls and $0.208$ to $0.133$ at twenty-one, a third of the error either way. At ten calls both policies are close to useless and the correction buys little, which is the regime the head-length law warns about.}\label{fig:curve}
+\caption{The same construction at six budgets on CogVideoX-2B at forty-nine frames, thirty-two prompts, with and without the damped correction; each budget keeps an exact head and spreads the remaining calls geometrically to the last step. The correction helps at every budget and most where the paper operates: $0.275$ to $0.187$ at seventeen calls and $0.208$ to $0.133$ at twenty-one, a third of the error either way. At ten calls both policies are close to useless and the correction buys little, which is the regime the head-length law warns about.}\label{fig:curve}
 \end{figure}
 
 \paragraph{The correction pays at every budget.} Figure~\ref{fig:curve} sweeps the budget from ten
