@@ -396,5 +396,23 @@
     "alpha0.75": 0.1259,
     "alpha1": 0.1415,
     "_conclusion": "the optimum sits near 0.75 at this budget on Cog as it does on Wan, which is the gap-length effect"
+  },
+  "damping_sweeps_cog49f": {
+    "_setup": "plain diffusers, CogVideoX-2B, 49 frames, 32 prompts",
+    "21_calls": {
+      "alpha0": 0.2077,
+      "alpha0.25": 0.1624,
+      "alpha0.5": 0.1325,
+      "alpha0.75": 0.1259,
+      "alpha1": 0.1415
+    },
+    "30_calls": {
+      "alpha0": 0.1016,
+      "alpha0.25": 0.0912,
+      "alpha0.5": 0.0844,
+      "alpha0.75": 0.079,
+      "alpha1": 0.0899
+    },
+    "_conclusion": "on Cog the optimum sits at 0.75 at both budgets; the main setting's shorter tail is where 0.5 is the measured best"
   }
 }
