@@ -85,6 +85,23 @@ a third of the error either way, while at ten calls both policies are close to u
 correction buys little. That is the regime the head-length law warns about, and it is the reason
 the paper reports budgets above fourteen calls.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_tail.pdf}
+\caption{Per-prompt LPIPS at two budgets, sorted. The correction does not only move the average: at
+twenty-one calls a fifth of the prompts are worse than $0.25$ under plain reuse and none are under
+the damped correction, which is what turns a metric gain into a usable operating point.}
+\label{fig:tail}
+\end{figure}
+
+\paragraph{The correction removes the tail, not only the mean.} Averaged over thirty-two prompts the
+damping takes the error from $0.208$ to $0.133$ at twenty-one calls, but the distribution matters
+more than the mean for a serving setting. Under plain reuse a fifth of the prompts exceed $0.25$
+LPIPS, a visibly broken clip; under the damped correction none do, and the ninetieth percentile
+falls from $0.271$ to $0.195$. At twenty-six calls both policies are past that threshold, so the
+correction buys a usable operating point at a budget where reuse alone does not have one
+(Figure~\ref{fig:tail}).
+
 \paragraph{The interval sweep.} A natural control is the family of fixed-interval schedules: the Taylor expansion baseline with its interval set to two, three and four, which costs about 26, 19 and 15 calls. On 32 prompts it reaches 0.402, 0.539 and 0.615, so our schedule is ahead at every interval. That comparison is not evidence for the shape of the tail, because the degradation of that baseline is dominated by its forecast rather than by its spacing: even at 26 calls, where its spacing is denser than ours, it stays at 0.40.
 
 \paragraph{Wall clock.} The budget is counted in transformer calls, and on one H20 the call ratio is also the latency ratio up to the decoder, which is constant across arms. Measured on the same box, a CogVideoX-2B transformer call costs 0.69 s at 17 frames, 2.7 s at 49 frames and 6.5 s on Wan2.1 at 81 frames, so a 49-frame full run spends about 135 s in the network and our twenty-call schedule spends about 54 s, a $2.5\times$ end-to-end speedup before the decode is added. We report calls rather than seconds because the decoder, the batch size and the host are not part of the claim, and because a call count transfers between machines while a latency does not.
