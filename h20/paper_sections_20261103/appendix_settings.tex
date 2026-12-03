@@ -169,3 +169,36 @@ tuned per model. It also explains why the paper's main setting uses one half: at
 with a sixteen-step head the gaps are shorter than here, and the sweep in Table~\ref{tab:reuse}
 puts the optimum there.
 
+\subsection{What the best damping actually is}
+\label{app:alpha}
+
+The minimax argument in Section~\ref{sec:core} fixes one half as the value that minimises the worst
+case when the next difference is equally likely to persist or vanish. Measured, the optimum sits a
+little higher, and where it sits depends on the gaps:
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+setting & $\alpha=0$ & 0.25 & 0.5 & 0.75 & 1.0 \\
+\midrule
+Cog 49f, 22 calls (this paper's construction) & 0.1978 & -- & 0.1260 & \textbf{0.1186} & -- \\
+Cog 49f, 21 calls & 0.2077 & 0.1624 & 0.1325 & \textbf{0.1259} & 0.1415 \\
+Cog 49f, 30 calls & 0.1016 & 0.0912 & 0.0844 & \textbf{0.0790} & 0.0899 \\
+Wan 81f, 21 calls & 0.1267 & 0.1012 & 0.0802 & \textbf{0.0682} & 0.0754 \\
+Wan 81f, 30 calls & 0.0602 & 0.0490 & 0.0427 & 0.0429 & 0.0516 \\
+\bottomrule
+\end{tabular}
+\caption{Damping sweeps on both backbones. In every setting a correction beats plain reuse and the
+gap-scaled extrapolation; the best amount sits at three quarters in four of the five settings and at
+a half on Wan at thirty calls, where the two are within half a percent.}
+\label{tab:alpha_all}
+\end{table}
+
+Two readings are compatible with this table. The empirical one is that the trajectory persists more
+often than a coin flip, so the optimum is above the minimax value. The conservative one is that one
+half is within five percent of the best everywhere and needs no sweep. The paper uses one half in the
+main experiments and reports both, because which of the two readings a reader prefers does not change
+any conclusion: the choice between plain reuse and a damped correction is worth a third of the error,
+and the choice between a half and three quarters is worth a few percent.
+

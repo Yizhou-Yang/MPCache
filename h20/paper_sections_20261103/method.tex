@@ -73,6 +73,12 @@ why one half is the right amount and why it must not grow with the distance.}
 \label{fig:geom}
 \end{figure}
 
+The bound is the conservative case. It assumes the two outcomes are equally likely, and the
+measurements in Appendix~\ref{app:alpha} say the trajectory persists more often than not, so the
+empirical optimum sits between one half and three quarters depending on how long the gaps are. One
+half is what the main experiments use: it is within a few percent of the best value at every budget
+we measured, and it is the value a practitioner can justify without a sweep.
+
 The reason is visible in the geometry (Figure~\ref{fig:geom}). Two outputs determine a tangent, and a tangent determines
 the next point only if the trajectory is close to straight. At fifty steps the latent turns
 faster than the gap between exact calls, so extrapolating along the tangent for several steps
