@@ -260,3 +260,26 @@ larger.
 SIGFPE from torch, the black Wan videos from float frames, the guidance-branch indexing). Every
 number that came from the Wan harness before 2026-11-28 should be treated as suspect unless it has
 been re-measured since.
+
+## 2026-12-03 — the optimum follows the gap, measured at two budgets
+
+Five damping values at two budgets on Wan2.1, same prompts, same reference:
+
+| what a skip returns | 21 calls | 30 calls |
+|---|---:|---:|
+| plain reuse | 0.1267 | 0.0602 |
+| alpha 0.25 | 0.1012 | 0.0490 |
+| alpha 0.5 | 0.0802 | **0.0427** |
+| alpha 0.75 | **0.0682** | 0.0429 |
+| alpha 1.0 | 0.0754 | 0.0516 |
+
+Both budgets give the same shape: a correction is worth a factor of two at twenty-one calls and a
+third at thirty, and plain reuse is always worst. The optimum moves with the gap length, half a step
+when the gaps are short and three quarters when they are long, with a flat plateau between the two at
+thirty calls. That is the direction the minimax argument predicts: a fixed half step is the
+conservative choice, and the conservative choice under-corrects as the drift per gap grows.
+
+This also settles what the paper should claim. The damping law is not "alpha equals one half
+everywhere"; it is "a damped correction, with the amount set by the gap length, beats both plain
+reuse and the gap-scaled extrapolation", and one half is the right value at the budget the paper's
+main table uses.

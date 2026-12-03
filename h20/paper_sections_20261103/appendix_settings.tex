@@ -105,53 +105,40 @@ The schedule has two parameters: the head length $H$ and the ratio at which the 
 \subsection{The correction on a second backbone}
 \label{app:scope}
 
-Wan2.1 at eighty-one frames, thirty exact calls of fifty, nine prompts, in a plain diffusers
-harness with UniPC and a flow shift of three:
+Wan2.1 at eighty-one frames, nine prompts, in a plain diffusers harness with UniPC and a flow shift
+of three. The same prompts, the same reference, two budgets:
 
 \begin{table}[h]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcc}
 \toprule
-what a skip returns & LPIPS $\downarrow$ & SSIM $\uparrow$ & PSNR $\uparrow$ \\
+what a skip returns & LPIPS, 21 calls & LPIPS, 30 calls \\
 \midrule
-the last exact output & 0.0602 & 0.9579 & 33.21 \\
-damped, $\alpha=0.5$ & \textbf{0.0427} & \textbf{0.9694} & \textbf{35.52} \\
-undamped, $\alpha=1$ & 0.0516 & 0.9633 & 33.71 \\
+the last exact output & 0.1267 & 0.0602 \\
+damped, $\alpha=0.25$ & 0.1012 & 0.0490 \\
+damped, $\alpha=0.5$ & 0.0802 & \textbf{0.0427} \\
+damped, $\alpha=0.75$ & \textbf{0.0682} & 0.0429 \\
+undamped, $\alpha=1$ & 0.0754 & 0.0516 \\
 \bottomrule
 \end{tabular}
-\caption{The damping law on Wan2.1. The ordering is the one measured on CogVideoX-2B: a damped
-half step first, the undamped step second, plain reuse last.}
+\caption{The damping law on a second backbone. Both budgets give the same shape, a correction
+first and plain reuse last, and both put the optimum near a half to three quarters of a step; as
+the budget tightens and the gaps grow, the best damping moves towards the full step.}
 \label{tab:wan_alpha}
 \end{table}
 
-The same sweep at twenty-one exact calls of fifty, where the gaps are twice as long:
+Two conclusions, and the second is the one worth stating. First, the law transfers: on this model a
+corrected reuse beats plain reuse by a factor of two at twenty-one calls and by more than a third at
+thirty, and a correction scaled by the gap (Appendix~\ref{app:scope}, earlier experiments) collapses
+on this backbone as it does on CogVideoX-2B. Second, the best \emph{amount} of correction is a
+function of the budget rather than of the backbone: half a step at thirty calls, three quarters at
+twenty-one, with a plateau between the two at thirty. That is the direction the minimax argument
+predicts, since a fixed half step is the conservative choice and the conservative choice
+under-corrects when the drift accumulated over a gap grows.
 
-\begin{table}[h]
-\centering\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccc}
-\toprule
-what a skip returns & LPIPS $\downarrow$ & SSIM $\uparrow$ & PSNR $\uparrow$ \\
-\midrule
-the last exact output & 0.1267 & 0.9069 & 27.56 \\
-damped, $\alpha=0.5$ & 0.0802 & \textbf{0.9368} & \textbf{29.80} \\
-undamped, $\alpha=1$ & \textbf{0.0754} & 0.9340 & 29.05 \\
-\bottomrule
-\end{tabular}
-\caption{The same model at a tighter budget. Both corrections still beat reuse by a wide margin,
-but the undamped step edges ahead of the damped one: with gaps twice as long, the fixed
-half-step correction is too timid.}
-\label{tab:wan_alpha21}
-\end{table}
-
-So the law transfers in the sense that matters, a correction beats plain reuse and a gap-scaled one
-destroys the result, while the best \emph{amount} of correction moves with the budget: one half at
-thirty calls, closer to a full step at twenty-one. That is consistent with the minimax argument,
-which fixes the damping against the worst case over persistence and therefore errs towards the
-middle when the gap, and with it the plausible drift, is largest.
-
-Two implementation details decide whether such a comparison means anything, and both are easy to
-get wrong. First, a model under classifier-free guidance runs two transformer calls per denoising
-step, so a schedule indexed by call number covers half the trajectory; the cache must also keep one
-entry per branch. Second, the released pipeline on which the main table is measured does not read
-the schedule from the environment until a three-line injection is applied to its policy file, and
-the absence of that injection is silent rather than loud.
+Two implementation details decide whether such a comparison means anything, and both are easy to get
+wrong. A model under classifier-free guidance runs two transformer calls per denoising step, so a
+schedule indexed by call number covers half the trajectory; the cache must also keep one entry per
+branch. And the released pipeline on which the main table is measured does not read the schedule
+from the environment until a three-line injection is applied to its policy file, silently ignoring
+it otherwise.

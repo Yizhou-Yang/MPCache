@@ -341,5 +341,23 @@
       "psnr": 29.05
     },
     "_conclusion": "at tighter budgets the best damping moves towards the undamped step, while a correction still beats reuse by a wide margin"
+  },
+  "reuse_policy_wan81f_two_budgets_9prompts": {
+    "_setup": "plain diffusers, UniPC flow_shift=3, 81 frames, 9 prompts, branches cached separately; reference is the full 50-step run",
+    "21_calls": {
+      "alpha0": 0.1267,
+      "alpha0.25": 0.1012,
+      "alpha0.5": 0.0802,
+      "alpha0.75": 0.0682,
+      "alpha1": 0.0754
+    },
+    "30_calls": {
+      "alpha0": 0.0602,
+      "alpha0.25": 0.049,
+      "alpha0.5": 0.0427,
+      "alpha0.75": 0.0429,
+      "alpha1": 0.0516
+    },
+    "_conclusion": "same inverted-U shape at both budgets; the optimal damping moves from ~0.5 at 30 calls to ~0.75 at 21 calls as the gaps grow"
   }
 }
