@@ -73,12 +73,19 @@ gives both curves and the implementation details that make such a comparison mea
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig_curve2.pdf}
-\caption{LPIPS against the number of transformer calls at 16 prompts. The red curve varies only the length of our schedule; the three markers are the released baselines at their own default budgets, which their public entry points do not expose as a continuous knob. At seventeen calls our schedule is 20\% closer to the full run than the threshold-based cache at the same cost on CogVideoX-2B, and at nineteen calls it is below the risk-based cache on both backbones.}
-\label{fig:curve}
+\includegraphics[width=\linewidth]{figures/fig_frontier.pdf}
+\caption{The same schedule at six budgets on CogVideoX-2B at forty-nine frames, thirty-two prompts, with and without the damped correction. The correction helps at every budget and most where the paper operates: $0.275$ to $0.187$ at seventeen calls and $0.208$ to $0.133$ at twenty-one, a third of the error either way. At ten calls both policies are close to useless and the correction buys little, which is the regime the head-length law warns about.}\label{fig:curve}
 \end{figure}
 
-\paragraph{The interval sweep.} A natural control is the family of fixed-interval schedules: the Taylor expansion baseline with its interval set to two, three and four, which costs about 26, 19 and 15 calls. On 32 prompts it reaches 0.402, 0.539 and 0.615, so our schedule is ahead at every interval, as Figure~\ref{fig:curve} shows for the two backbones. That comparison is not evidence for the shape of the tail, because the degradation of that baseline is dominated by its forecast rather than by its spacing: even at 26 calls, where its spacing is denser than ours, it stays at 0.40.
+\paragraph{The correction pays at every budget.} Figure~\ref{fig:curve} sweeps the budget from ten
+to thirty exact calls at the main setting and repeats the sweep with the correction held at one
+half. The damped curve is below plain reuse everywhere, and the gap is widest where the paper
+operates: $0.275$ against $0.187$ at seventeen calls and $0.208$ against $0.133$ at twenty-one,
+a third of the error either way, while at ten calls both policies are close to useless and the
+correction buys little. That is the regime the head-length law warns about, and it is the reason
+the paper reports budgets above fourteen calls.
+
+\paragraph{The interval sweep.} A natural control is the family of fixed-interval schedules: the Taylor expansion baseline with its interval set to two, three and four, which costs about 26, 19 and 15 calls. On 32 prompts it reaches 0.402, 0.539 and 0.615, so our schedule is ahead at every interval. That comparison is not evidence for the shape of the tail, because the degradation of that baseline is dominated by its forecast rather than by its spacing: even at 26 calls, where its spacing is denser than ours, it stays at 0.40.
 
 \paragraph{Wall clock.} The budget is counted in transformer calls, and on one H20 the call ratio is also the latency ratio up to the decoder, which is constant across arms. Measured on the same box, a CogVideoX-2B transformer call costs 0.69 s at 17 frames, 2.7 s at 49 frames and 6.5 s on Wan2.1 at 81 frames, so a 49-frame full run spends about 135 s in the network and our twenty-call schedule spends about 54 s, a $2.5\times$ end-to-end speedup before the decode is added. We report calls rather than seconds because the decoder, the batch size and the host are not part of the claim, and because a call count transfers between machines while a latency does not.
 

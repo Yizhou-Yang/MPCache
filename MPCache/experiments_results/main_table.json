@@ -359,5 +359,33 @@
       "alpha1": 0.0516
     },
     "_conclusion": "same inverted-U shape at both budgets; the optimal damping moves from ~0.5 at 30 calls to ~0.75 at 21 calls as the gaps grow"
+  },
+  "budget_frontier_cog49f_32prompts": {
+    "_setup": "plain diffusers, CogVideoX-2B, 49 frames, 32 prompts, head + growing gaps, alpha=0.5 where damped",
+    "calls": [
+      10,
+      14,
+      17,
+      21,
+      26,
+      30
+    ],
+    "plain_reuse": [
+      0.4613,
+      0.3399,
+      0.2747,
+      0.2077,
+      0.1176,
+      0.1016
+    ],
+    "damped_0.5": [
+      0.4348,
+      0.2585,
+      0.187,
+      0.1325,
+      0.0933,
+      0.0844
+    ],
+    "_conclusion": "the correction helps at every budget, most at 17-21 calls; at 10 calls both are close to useless"
   }
 }
